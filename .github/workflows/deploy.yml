@@ -1,0 +1,24 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-release-build:
+    name: Build Release Docker Images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend container image
+        run: docker build -t sugarsense-backend:${{ github.sha }} ./backend
+
+      - name: Build frontend web container image
+        run: docker build -t sugarsense-web:${{ github.sha }} ./frontend-web
+
+      # Deployment hooks (configure repository secrets in Week 12):
+      # - Render / Fly.io deploy webhook for backend
+      # - Vercel / Cloudflare Pages deploy hook for frontend-web
+      # - Managed PostgreSQL backups & Flyway migration check

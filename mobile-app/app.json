@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "SugarSense AI",
+    "slug": "sugarsense-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "sugarsense",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.sugarsense.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0d9488"
+      }
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

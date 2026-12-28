@@ -1,0 +1,49 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+jobs:
+  test-and-verify:
+    name: Backend Tests & Flyway Validation
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: sugarsense_test
+          POSTGRES_USER: sugarsense_app
+          POSTGRES_PASSWORD: test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U sugarsense_app -d sugarsense_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Run Maven verify
+        env:
+          DATABASE_URL: jdbc:postgresql://localhost:5432/sugarsense_test
+          POSTGRES_USER: sugarsense_app
+          POSTGRES_PASSWORD: test_password
+          SPRING_PROFILES_ACTIVE: test
+        run: mvn -B verify

@@ -1,0 +1,316 @@
+{
+  "brand": "SugarSense AI",
+  "skipToContent": "Skip to main content",
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "guidelines": "Guidelines",
+    "faq": "FAQ",
+    "login": "Log in",
+    "getStarted": "Get started",
+    "easyMode": "Easy Mode",
+    "easyModeOn": "Easy Mode On",
+    "switchLanguage": "தமிழ்",
+    "switchThemeLight": "Light theme",
+    "switchThemeDark": "Dark theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "tagline": "Science-grounded sugar awareness for individuals, families, elders, and fitness goals.",
+    "product": "Product",
+    "legal": "Legal & Trust",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "disclaimer": "Medical Disclaimer",
+    "apiStatus": "API Status",
+    "apiOnline": "Online",
+    "apiChecking": "Checking...",
+    "apiOffline": "Offline (local dev)",
+    "copyright": "SugarSense AI. Built for transparent, verified nutrition tracking."
+  },
+  "hero": {
+    "eyebrow": "WHO & FSSAI Guideline-Aware",
+    "title": "Know every gram of sugar — never guess what is hidden.",
+    "subtitle": "Scan barcodes or nutrition labels to see Total Sugar and Added/Free Sugar separately, grounded in versioned guidelines and honest about missing data.",
+    "primaryCta": "Start tracking free",
+    "secondaryCta": "Explore guidelines",
+    "trustLine": "No AI-invented nutrition numbers · Tamil & English · Elder-friendly Easy Mode"
+  },
+  "preview": {
+    "cardLabel": "Sample Daily View — Two Sugar Meters",
+    "totalTitle": "Total Sugar",
+    "totalSubtitle": "Naturally occurring + added sugars combined",
+    "totalValue": "34.5 g",
+    "totalNote": "Tracked from verified logs",
+    "addedTitle": "Added / Free Sugar",
+    "addedSubtitle": "Compared against your active guideline",
+    "addedValue": "18.0 g",
+    "addedLimit": "of 25–50 g guideline range*",
+    "unknownBadge": "Unknown values stay Unknown",
+    "unknownDesc": "If a product label omits added sugar, SugarSense AI marks it as Unknown rather than showing 0 g.",
+    "footnote": "*Illustrative preview. Actual limits are calculated on the backend from your age category and energy intake."
+  },
+  "howItWorks": {
+    "eyebrow": "Simple 4-Step Flow",
+    "title": "Scanning never alters your daily log automatically",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Scan or search",
+        "desc": "Read a barcode via Open Food Facts or capture the nutrition label with camera OCR."
+      },
+      {
+        "step": "02",
+        "title": "Verify the facts",
+        "desc": "Source priority checks manufacturer, trusted database, and OCR data. Missing values stay Unknown."
+      },
+      {
+        "step": "03",
+        "title": "Confirm consumption",
+        "desc": "You decide whether you ate the food and adjust serving size before anything is logged."
+      },
+      {
+        "step": "04",
+        "title": "Track two meters",
+        "desc": "Your timezone-aware daily summary updates Total Sugar, Added/Free Sugar, and goals safely."
+      }
+    ]
+  },
+  "highlights": {
+    "eyebrow": "Designed for Real Households",
+    "title": "Built around accuracy, accessibility, and family care",
+    "items": [
+      {
+        "title": "Two Sugar Meters",
+        "desc": "Separate Total Sugar from Added and Free Sugars so natural fruit sugars are never confused with refined syrups."
+      },
+      {
+        "title": "Honest Provenance Badges",
+        "desc": "Every number indicates whether it is manufacturer-verified, from a trusted database, OCR-extracted, user-corrected, or unknown."
+      },
+      {
+        "title": "Easy Mode & Tamil Support",
+        "desc": "One-tap larger typography, 48px touch targets, high contrast, and complete Tamil/English switching without losing data."
+      },
+      {
+        "title": "Independent Gym Mode",
+        "desc": "Dedicated tracking for calories, protein, carbohydrates, fat, and sugar alongside your fitness goals."
+      },
+      {
+        "title": "Family Privacy Controls",
+        "desc": "Support parents, elders, and children with explicit permission levels so members never see unauthorized profiles."
+      },
+      {
+        "title": "Grounded AI Explanations",
+        "desc": "Plain-language explanations summarize verified backend calculations — AI cannot invent sugar grams."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to take control of daily sugar habits?",
+    "subtitle": "Create an account or start exploring with full Tamil and English accessibility.",
+    "primary": "Create account",
+    "secondary": "Read our FAQ"
+  },
+  "featuresPage": {
+    "eyebrow": "Platform Capabilities",
+    "title": "Everything you need for transparent nutrition tracking",
+    "subtitle": "Web and Android share one Spring Boot backend so calculations, guidelines, and history stay consistent everywhere.",
+    "sections": [
+      {
+        "title": "Food Scanner & OCR Verification",
+        "desc": "Combine barcode lookup with camera nutrition label parsing. Every scan passes backend validation for serving size and plausibility before you confirm."
+      },
+      {
+        "title": "Deterministic Sugar Engine",
+        "desc": "All portion scaling and meter percentages run with exact decimal math on the backend. Historical logs store snapshots so later edits never rewrite your past."
+      },
+      {
+        "title": "Versioned Guidelines (WHO & FSSAI)",
+        "desc": "Limits are stored with source body, edition, and effective date rather than hardcoded numbers. Child and adult profiles resolve to validated rules."
+      },
+      {
+        "title": "Independent Gym Nutrition Engine",
+        "desc": "Track total calories, protein, carbohydrates, fat, total sugar, added sugar, and free sugar separately from casual daily awareness."
+      },
+      {
+        "title": "Family Groups & Elder Accessibility",
+        "desc": "Role-based family access, consent records linked to versioned legal documents, Easy Mode sizing, and voice-friendly layouts."
+      },
+      {
+        "title": "Offline-Ready Android Companion",
+        "desc": "Our upcoming Expo Android app queues food logs with unique client IDs so retries never create duplicate entries."
+      }
+    ],
+    "priorityTitle": "Nutrition Data Priority Cascade",
+    "priorities": [
+      "1. Verified manufacturer information",
+      "2. Trusted food database records (e.g., Open Food Facts)",
+      "3. OCR extraction from the original package label",
+      "4. User-corrected information (explicitly labelled)",
+      "5. Missing information remains Unknown (never defaulted to 0)"
+    ]
+  },
+  "guidelinesPage": {
+    "eyebrow": "Evidence & Standards",
+    "title": "Nutrition Guidelines & Source Versioning",
+    "subtitle": "SugarSense AI never invents sugar limits. Every reference threshold links to an official source, version, and energy basis.",
+    "cards": [
+      {
+        "body": "WHO (2015)",
+        "code": "WHO_FREE_SUGARS",
+        "badge": "Strong Recommendation",
+        "threshold": "< 10% of total energy",
+        "desc": "Reduce free sugars intake throughout the life course to less than 10% of total energy intake for both adults and children."
+      },
+      {
+        "body": "WHO (2015)",
+        "code": "WHO_FREE_SUGARS",
+        "badge": "Conditional Recommendation",
+        "threshold": "< 5% of total energy",
+        "desc": "Further reduction of free sugars to below 5% of total energy intake is suggested for additional health benefits."
+      },
+      {
+        "body": "FSSAI / NIN",
+        "code": "FSSAI_FREE_SUGAR_REF",
+        "badge": "Versioned Reference",
+        "threshold": "Energy-based reference",
+        "desc": "Indian dietary guidance is stored as a versioned rule set and reviewed before clinical launch rather than hardcoded as a fixed gram count."
+      }
+    ],
+    "howTitle": "Why SugarSense AI separates Total, Added, and Free Sugar",
+    "howBody": "Total Sugar includes naturally occurring sugars in whole milk, fruits, and vegetables. Added Sugar covers sugars added during processing or preparation. Free Sugar includes added sugars plus sugars naturally present in honey, syrups, and fruit juices. Separating them avoids unfair warnings on whole foods while highlighting hidden sources.",
+    "disclaimerNote": "Important: SugarSense AI is an educational tracking tool, not a medical device. Consult a qualified doctor or registered dietitian for diabetes or personalized clinical targets."
+  },
+  "faqPage": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "Clear answers about accuracy, privacy, and usage",
+    "subtitle": "Everything you should know before tracking your daily sugar intake.",
+    "items": [
+      {
+        "q": "Does scanning a barcode automatically add sugar to my daily total?",
+        "a": "No. Scanning only displays the food analysis and provenance status. Your daily meters update only after you explicitly confirm you consumed the food and enter the serving size."
+      },
+      {
+        "q": "Why does a product show 'Unknown' instead of 0 g for Added Sugar?",
+        "a": "Many food labels omit added or free sugar lines. Treating missing data as 0 g would mislead you into thinking the food is sugar-free. SugarSense AI keeps missing fields strictly Unknown."
+      },
+      {
+        "q": "Can AI guess nutrition values if a label is blurry?",
+        "a": "No. AI is used only to explain verified backend calculations in simple English or Tamil. It is never permitted to invent or estimate missing sugar numbers."
+      },
+      {
+        "q": "Will switching between English and Tamil delete my logs?",
+        "a": "No. Language, theme, and Easy Mode are stored purely as display preferences and never alter your nutrition history or account data."
+      },
+      {
+        "q": "Can family members see all my personal data?",
+        "a": "Only with explicit group membership and permission levels (OWNER, MANAGE, or VIEW_ONLY). Unauthorized access is blocked by the backend."
+      },
+      {
+        "q": "How does SugarSense AI handle midnight and travel timezones?",
+        "a": "Each profile stores its timezone (default Asia/Kolkata). Daily summaries group logs by your local calendar date so late-night snacks and travel stay accurate."
+      }
+    ]
+  },
+  "legal": {
+    "lastUpdated": "Effective date: December 28, 2026 · Version 1.0",
+    "terms": {
+      "title": "Terms of Service",
+      "subtitle": "Rules for using SugarSense AI responsibly.",
+      "sections": [
+        {
+          "heading": "1. Purpose of the Service",
+          "body": "SugarSense AI provides nutrition awareness, food label parsing, and guideline-referenced tracking for informational purposes. By creating an account or guest session, you agree to provide accurate inputs when correcting product labels."
+        },
+        {
+          "heading": "2. User-Submitted Nutrition Corrections",
+          "body": "Corrections submitted via OCR verification or manual entry are labeled as user-corrected and may be reviewed by moderators. Do not submit misleading or fabricated nutrition facts."
+        },
+        {
+          "heading": "3. Acceptable Use",
+          "body": "You agree not to attempt unauthorized access to other users' or family members' profiles, scrape external food APIs through our servers, or bypass authentication controls."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "How your personal, family, and scan data are handled.",
+      "sections": [
+        {
+          "heading": "1. Data We Collect",
+          "body": "Depending on your chosen login method, we store your email or phone identifier, profile details (name, date of birth, timezone), accessibility preferences, food logs, and optional label images you consent to upload."
+        },
+        {
+          "heading": "2. Storage & Security",
+          "body": "Clients never connect directly to PostgreSQL. Authentication uses encrypted sessions and scoped backend authorization. Label images are stored separately in private object storage."
+        },
+        {
+          "heading": "3. Guest Sessions & Family Privacy",
+          "body": "Guest sessions remain isolated and cannot leak into another account. Family sharing requires explicit group membership and permission settings."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Medical & Nutrition Disclaimer",
+      "subtitle": "Please read before relying on daily reference ranges.",
+      "sections": [
+        {
+          "heading": "1. Not Medical Advice",
+          "body": "SugarSense AI is not a medical device and does not diagnose, treat, cure, or prevent diabetes or any medical condition. Guideline references reflect published general population recommendations."
+        },
+        {
+          "heading": "2. Missing & Variable Food Data",
+          "body": "Packaged food formulations change frequently. Always verify the physical product label for allergens, sugar content, and serving sizes, especially when managing a health condition."
+        },
+        {
+          "heading": "3. Children & Special Diets",
+          "body": "Pediatric, pregnancy, renal, or athletic nutrition targets should be confirmed with a licensed physician or registered dietitian."
+        }
+      ]
+    }
+  },
+  "auth": {
+    "loginTitle": "Log in to SugarSense AI",
+    "loginSubtitle": "Access your sugar meters, verified food logs, and preferences.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Start tracking Total and Added/Free sugars with WHO & FSSAI awareness.",
+    "otpTitle": "Sign in with Phone OTP",
+    "otpSubtitle": "Enter your mobile number to receive a 6-digit verification code.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordHint": "Minimum 8 characters",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+919876543210",
+    "codeLabel": "6-digit OTP code",
+    "loginButton": "Log in",
+    "registerButton": "Create account",
+    "sendOtpButton": "Send OTP",
+    "verifyOtpButton": "Verify & sign in",
+    "continueGuest": "Continue as Guest",
+    "orUse": "or continue with",
+    "usePhoneOtp": "Phone OTP",
+    "useEmail": "Email & password",
+    "googlePending": "Google OAuth (config pending)",
+    "googleNote": "Google sign-in activates once OAuth client credentials are configured on the backend.",
+    "noAccount": "New to SugarSense AI?",
+    "haveAccount": "Already have an account?",
+    "createOne": "Create account",
+    "signInLink": "Log in",
+    "otpSentMessage": "OTP requested. In local dev mode, check the Spring Boot console logs for the 6-digit code.",
+    "changePhone": "Use a different number",
+    "guestBadge": "Guest",
+    "logout": "Log out",
+    "signedInTitle": "You are signed in",
+    "signedInGuest": "You are using an isolated Guest session. Your data stays private to this session.",
+    "signedInMember": "Your persistent session is active. Profile onboarding and dashboard arrive in Week 4.",
+    "backendRequired": "Could not reach backend server (:8080). Start Spring Boot + PostgreSQL to authenticate.",
+    "invalidEmail": "Please enter a valid email address.",
+    "shortPassword": "Password must be at least 8 characters.",
+    "invalidPhone": "Enter a valid phone number (e.g. +919876543210).",
+    "invalidOtp": "Enter the 6-digit OTP code.",
+    "working": "Please wait..."
+  }
+}

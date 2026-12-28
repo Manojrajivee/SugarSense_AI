@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+
+# Node / Frontend / Mobile
+node_modules/
+frontend-web/dist/
+frontend-web/.vite/
+mobile-app/.expo/
+mobile-app/dist/
+mobile-app/web-build/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Database backups & local dumps
+database/backups/*.sql
+database/backups/*.dump
+!database/backups/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
