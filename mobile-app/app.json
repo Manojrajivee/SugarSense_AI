@@ -6,9 +6,11 @@
     "orientation": "portrait",
     "scheme": "sugarsense",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
     "android": {
       "package": "com.sugarsense.app",
       "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#0d9488"
       }
     },
