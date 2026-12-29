@@ -1,7 +1,7 @@
 import type { ApiResponse, SystemHealth } from "../types/api";
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080/api/v1";
+  import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 
 let accessTokenMemory: string | null = null;
 
@@ -81,6 +81,26 @@ export function apiPost<T>(
   return apiRequest<T>(path, {
     method: "POST",
     body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+}
+
+export function apiPut<T>(
+  path: string,
+  body: unknown
+): Promise<ApiResponse<T>> {
+  return apiRequest<T>(path, {
+    method: "PUT",
+    body: JSON.stringify(body),
+  });
+}
+
+export function apiPatch<T>(
+  path: string,
+  body: unknown
+): Promise<ApiResponse<T>> {
+  return apiRequest<T>(path, {
+    method: "PATCH",
+    body: JSON.stringify(body),
   });
 }
 

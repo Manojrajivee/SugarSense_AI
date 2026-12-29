@@ -10,6 +10,26 @@ import { setAccessToken } from "../services/api";
 import { authService } from "../services/auth.service";
 import type { AuthPayload, UserSummary } from "../types/api";
 
+// Deduplicate the boot refresh so React StrictMode double-mounts never trigger
+// two competing rotating-token requests against the same HttpOnly cookie.
+let pendingBootRefresh: Promise<AuthPayload | null> | null = null;
+
+function runBootRefresh(): Promise<AuthPayload | null> {
+  if (!pendingBootRefresh) {
+    pendingBootRefresh = authService
+      .refresh()
+      .then((res) => res.data ?? null)
+      .catch(() => null)
+      .finally(() => {
+        // Keep resolved promise short-lived only for the StrictMode double-mount window.
+        setTimeout(() => {
+          pendingBootRefresh = null;
+        }, 500);
+      });
+  }
+  return pendingBootRefresh;
+}
+
 interface AuthContextValue {
   user: UserSummary | null;
   initializing: boolean;
@@ -37,12 +57,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
     (async () => {
       try {
-        const res = await authService.refresh();
-        if (active && res.data) {
-          applySession(res.data);
-        }
-      } catch {
-        if (active) {
+        const payload = await runBootRefresh();
+        if (active && payload) {
+          applySession(payload);
+        } else if (active) {
           setAccessToken(null);
           setUser(null);
         }

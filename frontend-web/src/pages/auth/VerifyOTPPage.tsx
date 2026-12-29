@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Mail } from "lucide-react";
-import { Link } from "react-router-dom";
-import { SignedInCard } from "../../components/common/SignedInCard";
+import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { ApiRequestError } from "../../services/api";
@@ -19,11 +18,7 @@ export function VerifyOTPPage() {
   const [submitting, setSubmitting] = useState(false);
 
   if (isAuthenticated) {
-    return (
-      <section className="mx-auto max-w-lg px-4 py-14 sm:px-6">
-        <SignedInCard />
-      </section>
-    );
+    return <Navigate to="/dashboard" replace />;
   }
 
   async function handleSendOtp(e: FormEvent) {

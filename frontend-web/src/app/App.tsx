@@ -6,12 +6,21 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { AuthProvider } from "../contexts/AuthContext";
-import { PreferencesProvider } from "../contexts/PreferencesContext";
+import { ProtectedRoute } from "../components/common/ProtectedRoute";
+import { AuthProvider, useAuth } from "../contexts/AuthContext";
+import { PreferencesProvider, usePreferences } from "../contexts/PreferencesContext";
 import { PublicLayout } from "../layouts/PublicLayout";
 import { LoginPage } from "../pages/auth/LoginPage";
 import { RegisterPage } from "../pages/auth/RegisterPage";
 import { VerifyOTPPage } from "../pages/auth/VerifyOTPPage";
+import { DashboardPage } from "../pages/dashboard/DashboardPage";
+import { FamilyPage } from "../pages/dashboard/FamilyPage";
+import { FoodDetailsPage } from "../pages/dashboard/FoodDetailsPage";
+import { GoalsPage } from "../pages/dashboard/GoalsPage";
+import { GymPage } from "../pages/dashboard/GymPage";
+import { HistoryPage } from "../pages/dashboard/HistoryPage";
+import { OnboardingPage } from "../pages/dashboard/OnboardingPage";
+import { ScannerPage } from "../pages/dashboard/ScannerPage";
 import { DisclaimerPage } from "../pages/public/DisclaimerPage";
 import { FaqPage } from "../pages/public/FaqPage";
 import { FeaturesPage } from "../pages/public/FeaturesPage";
@@ -28,6 +37,25 @@ function ScrollToTop() {
   return null;
 }
 
+function HomeOrLanding() {
+  const { isAuthenticated, initializing } = useAuth();
+  const { t } = usePreferences();
+
+  if (initializing) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-24 text-center text-sm text-slate-600 dark:text-slate-300">
+        {t.auth.working}
+      </div>
+    );
+  }
+
+  return isAuthenticated ? (
+    <Navigate to="/dashboard" replace />
+  ) : (
+    <LandingPage />
+  );
+}
+
 export function App() {
   return (
     <PreferencesProvider>
@@ -36,7 +64,7 @@ export function App() {
           <ScrollToTop />
           <Routes>
             <Route element={<PublicLayout />}>
-              <Route path="/" element={<LandingPage />} />
+              <Route path="/" element={<HomeOrLanding />} />
               <Route path="/features" element={<FeaturesPage />} />
               <Route path="/guidelines" element={<GuidelinesPage />} />
               <Route path="/faq" element={<FaqPage />} />
@@ -46,6 +74,78 @@ export function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/verify-otp" element={<VerifyOTPPage />} />
+              <Route
+                path="/onboarding"
+                element={
+                  <ProtectedRoute>
+                    <OnboardingPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <OnboardingPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <DashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/scanner"
+                element={
+                  <ProtectedRoute>
+                    <ScannerPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/foods/:id"
+                element={
+                  <ProtectedRoute>
+                    <FoodDetailsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/history"
+                element={
+                  <ProtectedRoute>
+                    <HistoryPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/goals"
+                element={
+                  <ProtectedRoute>
+                    <GoalsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/gym"
+                element={
+                  <ProtectedRoute>
+                    <GymPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/family"
+                element={
+                  <ProtectedRoute>
+                    <FamilyPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
