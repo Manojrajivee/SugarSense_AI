@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Accessibility, Languages, LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { BottomNav } from "../components/common/BottomNav";
 import { BrandLogo } from "../components/common/BrandLogo";
 import { useAuth } from "../contexts/AuthContext";
 import { usePreferences } from "../contexts/PreferencesContext";
@@ -14,7 +15,7 @@ export function PublicLayout() {
   const health = useBackendHealth();
 
   const navItems = [
-    { to: "/", label: t.nav.home, end: true },
+    { to: isAuthenticated ? "/dashboard" : "/", label: t.nav.home, end: true },
     { to: "/features", label: t.nav.features, end: false },
     { to: "/guidelines", label: t.nav.guidelines, end: false },
     { to: "/faq", label: t.nav.faq, end: false },
@@ -95,9 +96,12 @@ export function PublicLayout() {
 
             {isAuthenticated && user ? (
               <div className="flex items-center gap-2">
-                <span className="max-w-[140px] truncate rounded-lg bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
+                <Link
+                  to="/dashboard"
+                  className="tap-target inline-flex max-w-[160px] items-center truncate rounded-lg bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100 dark:bg-teal-950/70 dark:text-teal-300"
+                >
                   {user.isGuest ? t.auth.guestBadge : (user.email ?? user.phoneNumber)}
-                </span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => void logout()}
@@ -236,11 +240,11 @@ export function PublicLayout() {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className={`flex-1 ${isAuthenticated ? "pb-20" : ""}`}>
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <footer className={`border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 ${isAuthenticated ? "pb-20" : ""}`}>
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
           <div className="space-y-3 md:col-span-2">
             <BrandLogo />
@@ -319,6 +323,8 @@ export function PublicLayout() {
           {t.footer.copyright}
         </div>
       </footer>
+
+      {isAuthenticated && <BottomNav />}
     </div>
   );
 }

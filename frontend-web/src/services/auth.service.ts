@@ -39,11 +39,11 @@ export const authService = {
   },
 
   refresh() {
-    return apiPost<AuthPayload>("/auth/refresh");
+    return apiPost<AuthPayload>("/auth/refresh", {});
   },
 
   logout() {
-    return apiPost<null>("/auth/logout");
+    return apiPost<null>("/auth/logout", {});
   },
 
   me() {

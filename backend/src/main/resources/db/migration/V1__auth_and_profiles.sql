@@ -1,6 +1,5 @@
 -- V1: Authentication, User Profiles, Preferences, and Legal Consent
-
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- PostgreSQL 13+ provides gen_random_uuid() natively (no superuser pgcrypto extension required).
 
 CREATE TABLE app_users (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
