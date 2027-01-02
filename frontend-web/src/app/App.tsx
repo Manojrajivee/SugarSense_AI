@@ -9,18 +9,27 @@ import {
 import { ProtectedRoute } from "../components/common/ProtectedRoute";
 import { AuthProvider, useAuth } from "../contexts/AuthContext";
 import { PreferencesProvider, usePreferences } from "../contexts/PreferencesContext";
+import { AppLayout } from "../layouts/AppLayout";
 import { PublicLayout } from "../layouts/PublicLayout";
 import { LoginPage } from "../pages/auth/LoginPage";
 import { RegisterPage } from "../pages/auth/RegisterPage";
 import { VerifyOTPPage } from "../pages/auth/VerifyOTPPage";
+import { AssistantPage } from "../pages/dashboard/AssistantPage";
+import { ComparePage } from "../pages/dashboard/ComparePage";
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
+import { DiscoverPage } from "../pages/dashboard/DiscoverPage";
 import { FamilyPage } from "../pages/dashboard/FamilyPage";
 import { FoodDetailsPage } from "../pages/dashboard/FoodDetailsPage";
 import { GoalsPage } from "../pages/dashboard/GoalsPage";
 import { GymPage } from "../pages/dashboard/GymPage";
 import { HistoryPage } from "../pages/dashboard/HistoryPage";
+import { IngredientDetectorPage } from "../pages/dashboard/IngredientDetectorPage";
 import { OnboardingPage } from "../pages/dashboard/OnboardingPage";
+import { ProfilePage } from "../pages/dashboard/ProfilePage";
+import { RemindersPage } from "../pages/dashboard/RemindersPage";
 import { ScannerPage } from "../pages/dashboard/ScannerPage";
+import { ShoppingPage } from "../pages/dashboard/ShoppingPage";
+import { TrackPage } from "../pages/dashboard/TrackPage";
 import { DisclaimerPage } from "../pages/public/DisclaimerPage";
 import { FaqPage } from "../pages/public/FaqPage";
 import { FeaturesPage } from "../pages/public/FeaturesPage";
@@ -63,6 +72,7 @@ export function App() {
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
+            {/* Public / logged-out shell */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomeOrLanding />} />
               <Route path="/features" element={<FeaturesPage />} />
@@ -74,80 +84,35 @@ export function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/verify-otp" element={<VerifyOTPPage />} />
-              <Route
-                path="/onboarding"
-                element={
-                  <ProtectedRoute>
-                    <OnboardingPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/profile"
-                element={
-                  <ProtectedRoute>
-                    <OnboardingPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/dashboard"
-                element={
-                  <ProtectedRoute>
-                    <DashboardPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/scanner"
-                element={
-                  <ProtectedRoute>
-                    <ScannerPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/foods/:id"
-                element={
-                  <ProtectedRoute>
-                    <FoodDetailsPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/history"
-                element={
-                  <ProtectedRoute>
-                    <HistoryPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/goals"
-                element={
-                  <ProtectedRoute>
-                    <GoalsPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/gym"
-                element={
-                  <ProtectedRoute>
-                    <GymPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/family"
-                element={
-                  <ProtectedRoute>
-                    <FamilyPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
+
+            {/* Authenticated 6-section app shell (desktop sidebar + mobile bottom nav + AI pill) */}
+            <Route
+              element={
+                <ProtectedRoute>
+                  <AppLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/scanner" element={<ScannerPage />} />
+              <Route path="/foods/:id" element={<FoodDetailsPage />} />
+              <Route path="/track" element={<TrackPage />} />
+              <Route path="/discover" element={<DiscoverPage />} />
+              <Route path="/discover/compare" element={<ComparePage />} />
+              <Route path="/discover/ingredients" element={<IngredientDetectorPage />} />
+              <Route path="/discover/shopping" element={<ShoppingPage />} />
+              <Route path="/assistant" element={<AssistantPage />} />
+              <Route path="/history" element={<HistoryPage />} />
+              <Route path="/goals" element={<GoalsPage />} />
+              <Route path="/gym" element={<GymPage />} />
+              <Route path="/family" element={<FamilyPage />} />
+              <Route path="/onboarding" element={<OnboardingPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/reminders" element={<RemindersPage />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

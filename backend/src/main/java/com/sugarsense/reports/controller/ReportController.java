@@ -87,6 +87,60 @@ public class ReportController {
         return ApiResponse.ok(new WeeklyReportResponse(start, end, zone.getId(), totalSugar, totalAdded, totalFree, avgTotal, unknownItems, days));
     }
 
+    @GetMapping("/monthly")
+    public ApiResponse<MonthlyReportResponse> monthly(Authentication authentication) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof UUID userId)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Authentication required.");
+        }
+        UserProfile profile = profileRepository.findByUserIdAndPrimaryTrue(userId)
+            .orElseThrow(() -> new ApiException(
+                HttpStatus.BAD_REQUEST,
+                "PROFILE_NOT_COMPLETED",
+                "Complete profile onboarding to view reports."
+            ));
+
+        ZoneId zone = ageCategoryService.validateTimezone(profile.getTimezone());
+        LocalDate end = LocalDate.now(zone);
+        LocalDate start = end.minusDays(29);
+
+        List<DailySummary> recorded = summaryRepository
+            .findByProfileIdAndLocalDateBetweenOrderByLocalDateAsc(profile.getId(), start, end);
+
+        BigDecimal totalSugar = BigDecimal.ZERO;
+        BigDecimal totalAdded = BigDecimal.ZERO;
+        int unknownItems = 0;
+        int daysWithData = 0;
+
+        for (DailySummary s : recorded) {
+            if (s.getLoggedItemsCount() > 0) {
+                daysWithData++;
+                totalSugar = totalSugar.add(s.getTotalSugarG());
+                totalAdded = totalAdded.add(s.getAddedSugarG());
+                unknownItems += s.getUnknownSugarItems();
+            }
+        }
+
+        // Do NOT fill missing days with zero when computing active-day average.
+        BigDecimal avgOnLoggedDays = daysWithData > 0
+            ? totalSugar.divide(BigDecimal.valueOf(daysWithData), 2, RoundingMode.HALF_UP)
+            : null;
+
+        return ApiResponse.ok(new MonthlyReportResponse(
+            start, end, zone.getId(), daysWithData, totalSugar, totalAdded, avgOnLoggedDays, unknownItems
+        ));
+    }
+
+    public record MonthlyReportResponse(
+        LocalDate startDate,
+        LocalDate endDate,
+        String timezone,
+        int daysWithRecordedData,
+        BigDecimal totalSugarG,
+        BigDecimal totalAddedSugarG,
+        BigDecimal averageOnRecordedDaysG,
+        int unknownSugarItems
+    ) {}
+
     public record DayEntry(
         LocalDate localDate,
         BigDecimal totalSugarG,

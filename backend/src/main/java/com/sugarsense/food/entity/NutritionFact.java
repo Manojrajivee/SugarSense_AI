@@ -57,6 +57,18 @@ public class NutritionFact {
     @Column(name = "fat_g", precision = 10, scale = 3)
     private BigDecimal fatG;
 
+    @Column(name = "saturated_fat_g", precision = 10, scale = 3)
+    private BigDecimal saturatedFatG;
+
+    @Column(name = "trans_fat_g", precision = 10, scale = 3)
+    private BigDecimal transFatG;
+
+    @Column(name = "sodium_mg", precision = 10, scale = 3)
+    private BigDecimal sodiumMg;
+
+    @Column(name = "printed_added_sugar_rda_pct", precision = 6, scale = 2)
+    private BigDecimal printedAddedSugarRdaPct;
+
     @Column(name = "data_source", nullable = false, length = 100)
     private String dataSource;
 
@@ -119,6 +131,14 @@ public class NutritionFact {
     public void setCarbohydratesG(BigDecimal carbohydratesG) { this.carbohydratesG = carbohydratesG; }
     public BigDecimal getFatG() { return fatG; }
     public void setFatG(BigDecimal fatG) { this.fatG = fatG; }
+    public BigDecimal getSaturatedFatG() { return saturatedFatG; }
+    public void setSaturatedFatG(BigDecimal saturatedFatG) { this.saturatedFatG = saturatedFatG; }
+    public BigDecimal getTransFatG() { return transFatG; }
+    public void setTransFatG(BigDecimal transFatG) { this.transFatG = transFatG; }
+    public BigDecimal getSodiumMg() { return sodiumMg; }
+    public void setSodiumMg(BigDecimal sodiumMg) { this.sodiumMg = sodiumMg; }
+    public BigDecimal getPrintedAddedSugarRdaPct() { return printedAddedSugarRdaPct; }
+    public void setPrintedAddedSugarRdaPct(BigDecimal printedAddedSugarRdaPct) { this.printedAddedSugarRdaPct = printedAddedSugarRdaPct; }
     public String getDataSource() { return dataSource; }
     public void setDataSource(String dataSource) { this.dataSource = dataSource; }
     public String getVerificationStatus() { return verificationStatus; }

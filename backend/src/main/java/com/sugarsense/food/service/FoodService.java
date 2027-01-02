@@ -40,20 +40,41 @@ public class FoodService {
     public BarcodeLookupResponse lookupByBarcode(String rawBarcode) {
         String barcode = normalizeBarcode(rawBarcode);
 
-        // 1. Check local database first.
+        // 1. Check SugarSense AI PostgreSQL catalog first.
         var existing = productRepository.findByBarcode(barcode);
         if (existing.isPresent()) {
             FoodProductView view = toProductView(existing.get());
             String status = view.needsUserConfirmation() ? "NEEDS_USER_CONFIRMATION" : "VERIFIED";
-            return new BarcodeLookupResponse(status, "Loaded from SugarSense catalog.", view, false);
+            String msg = "OPEN_FOOD_FACTS".equals(view.dataSource())
+                ? "Loaded from cached Open Food Facts community data (not FSSAI-verified). Compare against the packet label when possible."
+                : "Loaded from SugarSense catalog.";
+            return new BarcodeLookupResponse(status, msg, view, false);
         }
 
-        // 2. Fallback to Open Food Facts (gracefully handling failure per Critical Test #10).
+        // 2. Only call external API for valid numeric retail barcodes WITH verified GS1 checksum.
+        if (!isRetailNumericBarcode(barcode)) {
+            return new BarcodeLookupResponse(
+                "NOT_FOUND",
+                "We couldn't find this product in our available databases.",
+                null,
+                false
+            );
+        }
+        var checksum = BarcodeValidator.validateRetailBarcode(barcode);
+        if (!checksum.valid()) {
+            throw new ApiException(
+                HttpStatus.BAD_REQUEST,
+                "INVALID_BARCODE",
+                "Invalid barcode. Check the product barcode and retry."
+            );
+        }
+
+        // 3. Fallback to official Open Food Facts API v2 (graceful failure per Critical Test #10).
         OpenFoodFactsLookupResult offResult = openFoodFactsClient.lookupBarcode(barcode);
         if (offResult.status() == OpenFoodFactsLookupResult.Status.EXTERNAL_ERROR) {
             return new BarcodeLookupResponse(
                 "EXTERNAL_ERROR",
-                "External food database is temporarily unavailable. You can enter nutrition values manually.",
+                "External food database is temporarily unavailable. You can scan the nutrition label or enter details manually.",
                 null,
                 false
             );
@@ -61,7 +82,7 @@ public class FoodService {
         if (offResult.status() == OpenFoodFactsLookupResult.Status.NOT_FOUND || offResult.product() == null) {
             return new BarcodeLookupResponse(
                 "NOT_FOUND",
-                "Product not found. You can add it manually with label verification.",
+                "We couldn't find this product in our available databases.",
                 null,
                 false
             );
@@ -74,7 +95,14 @@ public class FoodService {
         product.setBrand(ext.brand());
         product.setCategory(ext.category());
         product.setCountryCode(ext.countryCode());
+        product.setImageUrl(ext.imageUrl());
+        product.setIngredientsText(ext.ingredientsText());
+        product.setNetWeightG(ext.netWeightG());
+        product.setNetWeightUnit(ext.netWeightUnit());
+        product.setSourceUrl(ext.sourceUrl());
+        product.setRetrievedAt(ext.retrievedAt());
         product.setDataSource("OPEN_FOOD_FACTS");
+        // Honors V2 CHECK constraint while UI clearly shows it is external community data, NOT FSSAI-verified.
         product.setVerificationStatus("TRUSTED_DB");
         FoodProduct savedProduct = productRepository.save(product);
 
@@ -91,6 +119,8 @@ public class FoodService {
         nf.setProteinG(ext.proteinG100());
         nf.setCarbohydratesG(ext.carbohydratesG100());
         nf.setFatG(ext.fatG100());
+        nf.setSaturatedFatG(ext.saturatedFatG100());
+        nf.setSodiumMg(ext.sodiumMg100());
         nf.setDataSource("OPEN_FOOD_FACTS");
         nf.setVerificationStatus("TRUSTED_DB");
         nf.setActive(true);
@@ -98,7 +128,12 @@ public class FoodService {
 
         FoodProductView view = buildProductView(savedProduct, savedNf);
         String status = view.needsUserConfirmation() ? "NEEDS_USER_CONFIRMATION" : "VERIFIED";
-        return new BarcodeLookupResponse(status, "Loaded from Open Food Facts.", view, false);
+        return new BarcodeLookupResponse(
+            status,
+            "Imported from Open Food Facts community database (not FSSAI-verified). Missing values remain Unknown.",
+            view,
+            false
+        );
     }
 
     @Transactional(readOnly = true)
@@ -188,7 +223,7 @@ public class FoodService {
     private BigDecimal validateSubset(BigDecimal subset, BigDecimal total) {
         if (subset == null) return null;
         if (total != null && subset.compareTo(total) > 0) {
-            return null; // Reject implausible external values instead of storing broken data.
+            return null;
         }
         return subset;
     }
@@ -219,6 +254,10 @@ public class FoodService {
                 nf.getProteinG(),
                 nf.getCarbohydratesG(),
                 nf.getFatG(),
+                nf.getSaturatedFatG(),
+                nf.getTransFatG(),
+                nf.getSodiumMg(),
+                nf.getPrintedAddedSugarRdaPct(),
                 nf.getDataSource(),
                 nf.getVerificationStatus(),
                 hasUnknownSugar
@@ -236,6 +275,16 @@ public class FoodService {
             p.getBrand(),
             p.getCategory(),
             p.getCountryCode(),
+            p.getImageUrl(),
+            p.getIngredientsText(),
+            p.getNetWeightG(),
+            p.getNetWeightUnit(),
+            p.getPieceWeightG(),
+            p.getPieceCount(),
+            p.getServingsPerPackage(),
+            p.getServingsApproximate(),
+            p.getSourceUrl(),
+            p.getRetrievedAt(),
             p.getDataSource(),
             p.getVerificationStatus(),
             nutritionView,
@@ -249,6 +298,10 @@ public class FoodService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "INVALID_BARCODE", "Enter a valid barcode.");
         }
         return cleaned;
+    }
+
+    private boolean isRetailNumericBarcode(String barcode) {
+        return barcode.matches("^(\\d{8}|\\d{12}|\\d{13}|\\d{14})$");
     }
 
     private String blankToNull(String value) {

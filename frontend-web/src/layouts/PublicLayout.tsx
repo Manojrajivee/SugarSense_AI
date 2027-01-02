@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Accessibility, Languages, LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { BottomNav } from "../components/common/BottomNav";
 import { BrandLogo } from "../components/common/BrandLogo";
 import { useAuth } from "../contexts/AuthContext";
 import { usePreferences } from "../contexts/PreferencesContext";
@@ -240,11 +239,11 @@ export function PublicLayout() {
         )}
       </header>
 
-      <main id="main-content" className={`flex-1 ${isAuthenticated ? "pb-20" : ""}`}>
+      <main id="main-content" className="flex-1">
         <Outlet />
       </main>
 
-      <footer className={`border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 ${isAuthenticated ? "pb-20" : ""}`}>
+      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
           <div className="space-y-3 md:col-span-2">
             <BrandLogo />
@@ -323,8 +322,6 @@ export function PublicLayout() {
           {t.footer.copyright}
         </div>
       </footer>
-
-      {isAuthenticated && <BottomNav />}
     </div>
   );
 }

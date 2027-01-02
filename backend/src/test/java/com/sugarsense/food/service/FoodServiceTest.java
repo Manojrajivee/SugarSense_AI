@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.sugarsense.common.exception.ApiException;
@@ -21,6 +23,7 @@ import com.sugarsense.integration.openfoodfacts.OpenFoodFactsClient;
 import com.sugarsense.integration.openfoodfacts.OpenFoodFactsLookupResult;
 import com.sugarsense.integration.openfoodfacts.OpenFoodFactsLookupResult.OpenFoodFactsProduct;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -56,7 +59,6 @@ class FoodServiceTest {
 
     @Test
     void externalApiFailureReturnsGracefulFallback() {
-        // Critical Test #10: failed external API must not crash the app.
         when(productRepo.findByBarcode("8901234567890")).thenReturn(Optional.empty());
         when(offClient.lookupBarcode("8901234567890"))
             .thenReturn(new OpenFoodFactsLookupResult(OpenFoodFactsLookupResult.Status.EXTERNAL_ERROR, null));
@@ -68,29 +70,72 @@ class FoodServiceTest {
     }
 
     @Test
-    void missingAddedSugarRemainsNullAndFlagsConfirmation() {
-        // Critical Tests #3 and #4: scan never auto-logs, missing added sugar stays null.
-        when(productRepo.findByBarcode("8901058852421")).thenReturn(Optional.empty());
-        when(offClient.lookupBarcode("8901058852421")).thenReturn(
+    void notFoundReturnsExactHonestMessage() {
+        when(productRepo.findByBarcode("5901234123457")).thenReturn(Optional.empty());
+        when(offClient.lookupBarcode("5901234123457"))
+            .thenReturn(new OpenFoodFactsLookupResult(OpenFoodFactsLookupResult.Status.NOT_FOUND, null));
+
+        BarcodeLookupResponse res = foodService.lookupByBarcode("5901234123457");
+        assertEquals("NOT_FOUND", res.resolutionStatus());
+        assertEquals("We couldn't find this product in our available databases.", res.message());
+        assertNull(res.product());
+        assertFalse(res.autoLogged());
+    }
+
+    @Test
+    void invalidChecksumRejectedBeforeCallingExternalApi() {
+        when(productRepo.findByBarcode("3017620422004")).thenReturn(Optional.empty());
+        ApiException ex = assertThrows(ApiException.class, () -> foodService.lookupByBarcode("3017620422004"));
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        assertEquals("INVALID_BARCODE", ex.getCode());
+        verify(offClient, never()).lookupBarcode(any());
+    }
+
+    @Test
+    void missingAddedSugarRemainsNullAndPreservesProvenance() {
+        Instant retrieved = Instant.now();
+        when(productRepo.findByBarcode("8901058852424")).thenReturn(Optional.empty());
+        when(offClient.lookupBarcode("8901058852424")).thenReturn(
             new OpenFoodFactsLookupResult(
                 OpenFoodFactsLookupResult.Status.FOUND,
                 new OpenFoodFactsProduct(
-                    "8901058852421", "Sample Biscuit", "BrandX", "Biscuits", "IN",
-                    new BigDecimal("30"), "g", new BigDecimal("480"),
+                    "8901058852424", "Sample Biscuit", "BrandX", "Biscuits", "IN",
+                    "https://images.openfoodfacts.org/sample.jpg",
+                    "Wheat flour, sugar, palm oil",
+                    new BigDecimal("100.000"), "g",
+                    new BigDecimal("30.000"), "g",
+                    new BigDecimal("480"),
                     new BigDecimal("22.5"), null, null,
-                    new BigDecimal("6.0"), new BigDecimal("68.0"), new BigDecimal("19.0")
+                    new BigDecimal("6.0"), new BigDecimal("68.0"), new BigDecimal("19.0"),
+                    new BigDecimal("9.5"), new BigDecimal("320.0"),
+                    "https://world.openfoodfacts.org/product/8901058852424",
+                    retrieved
                 )
             )
         );
 
-        BarcodeLookupResponse res = foodService.lookupByBarcode("8901058852421");
+        BarcodeLookupResponse res = foodService.lookupByBarcode("8901058852424");
         assertFalse(res.autoLogged());
         assertEquals("NEEDS_USER_CONFIRMATION", res.resolutionStatus());
         assertNotNull(res.product());
+        assertEquals("OPEN_FOOD_FACTS", res.product().dataSource());
+        assertEquals("https://world.openfoodfacts.org/product/8901058852424", res.product().sourceUrl());
+        assertEquals(retrieved, res.product().retrievedAt());
+        assertEquals(new BigDecimal("100.000"), res.product().netWeightG());
+        assertEquals(new BigDecimal("9.5"), res.product().nutrition().saturatedFatG());
+        assertEquals(new BigDecimal("320.0"), res.product().nutrition().sodiumMg());
         assertEquals(new BigDecimal("22.5"), res.product().nutrition().totalSugarG());
         assertNull(res.product().nutrition().addedSugarG());
         assertNull(res.product().nutrition().freeSugarG());
         assertTrue(res.product().nutrition().hasUnknownSugar());
+    }
+
+    @Test
+    void nonRetailBarcodeDoesNotHitExternalApi() {
+        when(productRepo.findByBarcode("LOCAL1")).thenReturn(Optional.empty());
+        BarcodeLookupResponse res = foodService.lookupByBarcode("LOCAL1");
+        assertEquals("NOT_FOUND", res.resolutionStatus());
+        verify(offClient, never()).lookupBarcode(any());
     }
 
     @Test

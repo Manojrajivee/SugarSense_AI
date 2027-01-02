@@ -1,6 +1,7 @@
 package com.sugarsense.integration.openfoodfacts;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 
 public record OpenFoodFactsLookupResult(
     Status status,
@@ -18,6 +19,10 @@ public record OpenFoodFactsLookupResult(
         String brand,
         String category,
         String countryCode,
+        String imageUrl,
+        String ingredientsText,
+        BigDecimal netWeightG,
+        String netWeightUnit,
         BigDecimal servingSize,
         String servingUnit,
         BigDecimal energyKcal100,
@@ -26,6 +31,10 @@ public record OpenFoodFactsLookupResult(
         BigDecimal freeSugarG100,
         BigDecimal proteinG100,
         BigDecimal carbohydratesG100,
-        BigDecimal fatG100
+        BigDecimal fatG100,
+        BigDecimal saturatedFatG100,
+        BigDecimal sodiumMg100,
+        String sourceUrl,
+        Instant retrievedAt
     ) {}
 }

@@ -4,6 +4,7 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 public final class FoodDtos {
@@ -22,6 +23,10 @@ public final class FoodDtos {
         BigDecimal proteinG,
         BigDecimal carbohydratesG,
         BigDecimal fatG,
+        BigDecimal saturatedFatG,
+        BigDecimal transFatG,
+        BigDecimal sodiumMg,
+        BigDecimal printedAddedSugarRdaPct,
         String dataSource,
         String verificationStatus,
         boolean hasUnknownSugar
@@ -34,10 +39,24 @@ public final class FoodDtos {
         String brand,
         String category,
         String countryCode,
+        String imageUrl,
+        String ingredientsText,
+        BigDecimal netWeightG,
+        String netWeightUnit,
+        BigDecimal pieceWeightG,
+        Integer pieceCount,
+        BigDecimal servingsPerPackage,
+        Boolean servingsApproximate,
+        String sourceUrl,
+        Instant retrievedAt,
         String dataSource,
         String verificationStatus,
         NutritionView nutrition,
         boolean needsUserConfirmation
+    ) {}
+
+    public record BarcodeLookupRequest(
+        @NotBlank @Size(min = 4, max = 100) String barcode
     ) {}
 
     public record BarcodeLookupResponse(

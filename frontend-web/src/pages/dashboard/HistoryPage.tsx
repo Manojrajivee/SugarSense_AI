@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, ArrowLeft, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, Printer, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { ApiRequestError } from "../../services/api";
@@ -65,12 +65,22 @@ export function HistoryPage() {
           </h1>
         </div>
 
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="tap-target rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        />
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="tap-target rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+          />
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="tap-target inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+          >
+            <Printer className="h-4 w-4" aria-hidden="true" />
+            Download / Print PDF
+          </button>
+        </div>
       </div>
 
       {error && (
